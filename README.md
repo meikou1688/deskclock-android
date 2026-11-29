@@ -1,5 +1,18 @@
 # 桌面時鐘（Android）V1.3
 
+## 📥 下載 APK（測試版）
+
+**[⬇ 下載 DeskClock-V1.3.apk](https://github.com/meikou1688/deskclock-android/raw/main/apk/DeskClock-V1.3.apk)**　（桌面時鐘 V1.3）
+
+1. 用手機點上面的連結下載
+2. 打開檔案安裝；第一次會要求「允許安裝不明來源的應用程式」，請允許瀏覽器或檔案管理員安裝
+3. 第一次開啟鬧鈴時，請允許「通知」與省電例外，關螢幕也會準時響鈴
+
+- 需要 Android 7.0 以上；華為 HarmonyOS NEXT 不支援 APK
+- 簽章 SHA-256：`80dc85326c9f51d6a53c5015449aeecb9eae13a52893395ef0de10dc204f50b1`
+- APK SHA-256：`ae5db06568e740aa91f221e1e6d3a950004bac85a2eb700717fdbb00f964e80e`
+
+
 ## V1.3
 
 - LOGO 修正：「桌面時鐘」四個字放在白色帶子正中間（上下左右置中）；頭後面的黃色圈改成往外擴散的漸層光暈
