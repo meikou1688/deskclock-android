@@ -1,0 +1,47 @@
+package com.meikou.deskclock;
+
+import android.view.HapticFeedbackConstants;
+import android.view.View;
+import android.webkit.JavascriptInterface;
+
+/**
+ * 網頁畫面（assets/index.html）呼叫原生功能的介面：window.AndroidBell
+ *  - play / loop / stop：試聽鈴聲
+ *  - setAlarms：儲存三組鬧鈴，交給系統鬧鐘（關螢幕、App 關閉也會響）
+ *  - stopRing / state：停止響鈴、查詢是否正在響
+ */
+public class Bridge {
+
+    private final MainActivity act;
+    private final View hapticView;
+
+    Bridge(MainActivity act, View hapticView) {
+        this.act = act;
+        this.hapticView = hapticView;
+    }
+
+    /* ---------- 試聽 ---------- */
+    @JavascriptInterface public void play(String id) { BellPlayer.get(act).preview(id); }
+    @JavascriptInterface public void loop(String id) { BellPlayer.get(act).loop(id); }
+    @JavascriptInterface public void stop() { if (!AlarmService.isRinging(act)) BellPlayer.get(act).stop(); }
+
+    /** 滾輪每跳一格的觸感回饋 */
+    @JavascriptInterface public void tick() {
+        hapticView.post(() -> {
+            try { hapticView.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK); } catch (Throwable ignored) {}
+        });
+    }
+
+    /* ---------- 鬧鈴 ---------- */
+    @JavascriptInterface public void setAlarms(String json) {
+        AlarmService.apply(act, json);
+        if (json.contains("\"on\":true")) act.runOnUiThread(act::askPermissionsOnce);
+    }
+
+    @JavascriptInterface public void stopRing() {
+        AlarmService.stopRing(act);
+        act.runOnUiThread(() -> act.setShowOnLock(false));
+    }
+
+    @JavascriptInterface public String state() { return AlarmService.stateJson(act); }
+}
