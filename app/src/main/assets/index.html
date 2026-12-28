@@ -133,6 +133,27 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .sec-t{margin-top:6px}
 }
 
+/* ====== 平板（短邊約 600px 以上）：放大選擇鬧鈴時間的滾輪；手機不受影響 ====== */
+@media (min-width:600px) and (min-height:560px){
+  .picker.sm{--ih:78px;--fs:68px}
+  .picker .band{border-radius:18px}
+  .picker .colon{padding:0 10px}
+  .picker .unit{font-size:20px}
+  .picker .unit.u1{left:calc(50% - 46px)}
+  .picker .unit.u2{right:16px}
+  .seg-tt .v{font-size:42px}
+}
+@media (min-width:720px) and (min-height:720px){
+  .picker.sm{--ih:100px;--fs:88px}
+  .picker .unit{font-size:24px}
+  .picker .unit.u1{left:calc(50% - 54px)}
+  .seg-tt .v{font-size:50px}
+}
+@media (orientation:portrait) and (min-width:600px) and (min-height:560px){
+  #setup{max-width:720px}
+  #showBtn,#showBtn2{max-width:none}
+}
+
 /* ====== 時鐘畫面 ====== */
 #run{position:fixed;left:0;top:0;right:0;bottom:0;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:manipulation}
 #digits{font-family:"Digits",sans-serif;line-height:1;white-space:nowrap;transition:color .25s,opacity .25s,text-shadow .25s}
