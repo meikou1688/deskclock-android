@@ -111,6 +111,44 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #showBtn,#showBtn2{display:block;width:100%;max-width:528px;margin:0 auto;height:62px;border-radius:18px;background:#fff;color:#000;font-size:19px;font-weight:800;letter-spacing:.06em}
 #showBtn:active,#showBtn2:active,.sounds button:active{transform:scale(.98)}
 
+/* ====== 關於APP ====== */
+.about-row{display:flex;align-items:center;width:100%;min-height:54px;margin-top:18px;padding:0 16px;background:var(--card);border:1px solid var(--line);border-radius:18px;font-size:15px;color:#ddd;text-align:left}
+.about-row span{flex:1}
+.about-row small{font-size:13px;color:var(--dim)}
+.about-row i{width:9px;height:9px;border-right:2px solid #666;border-bottom:2px solid #666;transform:rotate(-45deg);margin:0 2px 0 10px;flex:none}
+.about-row:active{transform:scale(.98)}
+#about{position:fixed;left:0;top:0;right:0;bottom:0;z-index:20;background:#000;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.ab-in{max-width:560px;margin:0 auto;padding:0 calc(var(--sar) + 16px) calc(var(--sab) + 40px) calc(var(--sal) + 16px)}
+.ab-top{position:sticky;top:0;z-index:1;display:flex;align-items:center;background:#000;padding:calc(var(--sat) + 14px) 0 12px}
+.ab-top h1{margin:0 0 0 12px;font-size:22px;font-weight:800;letter-spacing:.04em}
+.ab-back{width:48px;height:48px;border-radius:14px;border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;flex:none}
+.ab-back::before{content:"";width:11px;height:11px;border-left:2.5px solid #ddd;border-bottom:2.5px solid #ddd;transform:rotate(45deg);margin-left:5px}
+.ab-app{display:flex;align-items:center}
+.ab-app .logo{margin:0 14px 0 0}
+.ab-app b{display:block;font-size:20px;letter-spacing:.04em}
+.ab-app small{display:block;margin-top:4px;font-size:14px;color:var(--dim)}
+.ab-h{font-size:14px;font-weight:700;color:#ddd;margin:20px 6px 10px}
+.ver-h{display:flex;align-items:baseline;flex-wrap:wrap}
+.ver-h b{font-size:18px;letter-spacing:.02em}
+.ver-h em{font-style:normal;font-size:12px;font-weight:700;color:#000;background:var(--y);border-radius:6px;padding:2px 7px;margin-left:10px}
+.ver-h time{margin-left:auto;font-size:13px;color:var(--dim)}
+.ver ul{margin:10px 0 0;padding-left:1.2em;font-size:14.5px;line-height:1.6;color:#ccc}
+.ver li+li{margin-top:4px}
+@media (min-width:600px) and (min-height:560px){
+  .about-row{min-height:62px;font-size:19px}
+  .about-row small{font-size:17px}
+  .ab-in{max-width:720px}
+  .ab-top h1{font-size:28px}
+  .ab-app .logo{width:76px;height:76px}
+  .ab-app b{font-size:26px}
+  .ab-app small{font-size:18px}
+  .ab-h{font-size:18px}
+  .ver-h b{font-size:23px}
+  .ver-h em{font-size:15px}
+  .ver-h time{font-size:17px}
+  .ver ul{font-size:19px}
+}
+
 /* ====== 橫式：左右兩欄 ====== */
 @media (orientation:landscape) and (min-width:640px){
   #setup{max-width:none;display:grid;grid-template-columns:minmax(320px,42%) 1fr;grid-column-gap:18px;height:100vh;overflow:hidden;
@@ -209,8 +247,18 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <div class="rule"><i style="background:var(--y)"></i>鬧鈴前 3 分鐘：數字變黃色閃 3 次，之後維持黃色<br><i style="background:var(--r)"></i>鬧鈴時間到：數字變紅色閃 3 次，之後回到白色<br><i style="background:#fff"></i>變色、閃爍時時間照常走；三組鬧鈴都一樣</div>
   </div>
   <div class="foot2" id="foot2"><button id="showBtn2" type="button">顯示時鐘</button></div>
+  <button class="about-row" id="aboutBtn" type="button"><span>關於APP</span><small id="aboutVer"></small><i></i></button>
  </div>
 </main>
+
+<div id="about" class="hidden" role="dialog" aria-label="關於APP">
+  <div class="ab-in">
+    <div class="ab-top"><button class="ab-back" id="abBack" type="button" aria-label="返回"></button><h1>關於APP</h1></div>
+    <section class="card ab-app"><img class="logo" id="abLogo" alt=""><div><b>桌面時鐘</b><small id="abVer"></small></div></section>
+    <div class="ab-h">改版歷程</div>
+    <div id="abList"></div>
+  </div>
+</div>
 
 <div id="run">
   <div id="label"></div>
@@ -858,6 +906,7 @@ setInterval(function(){ tick(); if(view==='setup') refreshNow(); }, 250);
 
 /* ---------- 畫面切換 ---------- */
 function showClock(){
+  closeAbout();
   view = 'clock'; openId = null;
   $('setup').classList.add('hidden'); run.classList.remove('hidden');
   ensureAudio(); goFullscreen(); wake();
@@ -904,6 +953,7 @@ window.__sync = function(){
 };
 /* Android 返回鍵：響鈴中→停止；按鈕列→收起；時鐘→鬧鈴設定；設定→收合卡片，再按一次回時鐘 */
 window.__onBack = function(){
+  if(!about.classList.contains('hidden')){ closeAbout(); return true; }
   if(view==='clock'){
     if(ringing){ silence(); return true; }
     if(!bar.classList.contains('hidden')){ setBar(false); hideLabel(); return true; }
@@ -927,6 +977,28 @@ document.addEventListener('keydown', function(e){
   if(e.code==='Space'){ e.preventDefault(); run.click(); }
   if(e.key==='Escape') showSetup();
 });
+
+/* ---------- 關於APP／改版歷程 ----------
+   每次改版在最上面加一筆；第一筆就是目前版本，須與 app/build.gradle 的 versionName 相同 */
+var HISTORY = [
+  ['1.5','2026-12-28',['平板上選擇鬧鈴時間的滾輪數字、「時」「分」標示與鬧鈴卡片上的時間放大','平板直式的設定畫面加寬','新增「關於APP」，可查看目前版本與歷次改版歷程']],
+  ['1.4','2026-12-11',['目標版本升級為 Android 16，符合 Google Play 上架規定']],
+  ['1.3','2026-11-28',['LOGO 的「桌面時鐘」四個字放到白色帶子正中間','LOGO 的黃色圈改成往外擴散的漸層光暈']],
+  ['1.2','2026-11-28',['重新設計 LOGO：黑底配黃色鐘面，「桌面／時鐘」字體放大，人物只露出頭']],
+  ['1.1','2026-11-28',['分鐘右下角加上小字秒數，時、分大字的大小與位置不變','秒數會跟著鬧鈴變黃色、變紅色閃爍']],
+  ['1.0','2026-11-28',['第一個版本','全螢幕黑底大字時鐘，直式、橫式都能用，可切換 24／12 小時制','三組鬧鈴，每組可單獨開關、選擇鈴聲或無聲','鬧鈴前 3 分鐘數字變黃色，鬧鈴時間到變紅色閃 3 次，之後回到白色','關閉螢幕或重新開機後，鬧鈴也會響']]
+];
+var about = $('about');
+$('aboutVer').textContent = 'V'+HISTORY[0][0];
+$('abVer').textContent = '目前版本 V'+HISTORY[0][0];
+$('abLogo').src = document.querySelector('.top .logo').src;
+$('abList').innerHTML = HISTORY.map(function(h, i){
+  return '<section class="card ver"><div class="ver-h"><b>V'+h[0]+'</b>'+(i ? '' : '<em>目前版本</em>')+'<time>'+h[1].replace(/-/g,'/')+'</time></div><ul>'+
+    h[2].map(function(t){ return '<li>'+esc(t)+'</li>'; }).join('')+'</ul></section>';
+}).join('');
+function closeAbout(){ $('about').classList.add('hidden'); }
+$('aboutBtn').addEventListener('click', function(){ about.classList.remove('hidden'); about.scrollTop = 0; });
+$('abBack').addEventListener('click', closeAbout);
 
 /* 啟動：第一次使用先到鬧鈴設定；之後打開 App 直接顯示時鐘 */
 save();
