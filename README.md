@@ -1,8 +1,8 @@
-# 桌面時鐘（Android）V1.5
+# 桌面時鐘（Android）V1.6
 
 ## 📥 下載 APK（測試版）
 
-**[⬇ 下載 DeskClock-V1.5.apk](https://github.com/meikou1688/deskclock-android/raw/main/apk/DeskClock-V1.5.apk)**　（桌面時鐘 V1.5）
+**[⬇ 下載 DeskClock-V1.6.apk](https://github.com/meikou1688/deskclock-android/raw/main/apk/DeskClock-V1.6.apk)**　（桌面時鐘 V1.6）
 
 1. 用手機點上面的連結下載
 2. 打開檔案安裝；第一次會要求「允許安裝不明來源的應用程式」，請允許瀏覽器或檔案管理員安裝
@@ -10,8 +10,12 @@
 
 - 需要 Android 7.0 以上；華為 HarmonyOS NEXT 不支援 APK
 - 簽章 SHA-256：`80dc85326c9f51d6a53c5015449aeecb9eae13a52893395ef0de10dc204f50b1`
-- APK SHA-256：`4e7d51219d1f06202cb56ea8ff978976d29220cc867bd57820fba457c589092c`
+- APK SHA-256：`10605e774a4f6f1ce3dc1639793f5d152edbe8280a0fd068cbe08dd590f9e0ef`
 
+
+## V1.6
+
+- **全螢幕時暫停通知**：打開設定畫面的「全螢幕時暫停通知」，時鐘畫面顯示時其他 App 的通知不跳出、不響、不震動；按返回設定、切到別的 App、關螢幕或離開 App 就自動恢復。第一次打開會進入系統的「勿擾存取權」清單，請允許「桌面時鐘」後返回。來電、媒體聲音和本 App 的鈴聲照常；你在系統裡特別設成可略過勿擾的 App 仍會通知。只使用本 App 專屬的勿擾規則，不更動你原本的勿擾設定（Android 7～9 是先記下原設定，離開時還原）
 
 ## V1.5
 
@@ -96,4 +100,5 @@
 - `app/src/main/java/.../AlarmReceiver.java`：鬧鈴時間到、開機／改時間後重新排定
 - `app/src/main/java/.../MainActivity.java`：全螢幕、螢幕常亮、返回鍵、瀏海安全距離、WebView 當機自動復原
 - `app/src/main/java/.../BellPlayer.java`、`BellSynth.java`：鈴聲合成與鬧鐘通道播放、震動
+- `app/src/main/java/.../QuietMode.java`：全螢幕執行時暫停其他 App 的通知（勿擾）
 - `app/src/main/assets/licenses/`：Anton、Noto Sans CJK 字型授權（SIL OFL 1.1，可免費商用）
