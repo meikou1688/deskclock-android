@@ -1,8 +1,8 @@
-# 桌面時鐘（Android）V1.3
+# 桌面時鐘（Android）V1.5
 
 ## 📥 下載 APK（測試版）
 
-**[⬇ 下載 DeskClock-V1.3.apk](https://github.com/meikou1688/deskclock-android/raw/main/apk/DeskClock-V1.3.apk)**　（桌面時鐘 V1.3）
+**[⬇ 下載 DeskClock-V1.5.apk](https://github.com/meikou1688/deskclock-android/raw/main/apk/DeskClock-V1.5.apk)**　（桌面時鐘 V1.5）
 
 1. 用手機點上面的連結下載
 2. 打開檔案安裝；第一次會要求「允許安裝不明來源的應用程式」，請允許瀏覽器或檔案管理員安裝
@@ -10,13 +10,17 @@
 
 - 需要 Android 7.0 以上；華為 HarmonyOS NEXT 不支援 APK
 - 簽章 SHA-256：`80dc85326c9f51d6a53c5015449aeecb9eae13a52893395ef0de10dc204f50b1`
-- APK SHA-256：`ae5db06568e740aa91f221e1e6d3a950004bac85a2eb700717fdbb00f964e80e`
+- APK SHA-256：`4e7d51219d1f06202cb56ea8ff978976d29220cc867bd57820fba457c589092c`
 
 
 ## V1.5
 
 - **平板字體放大**：平板上選擇鬧鈴時間的滾輪、「時」「分」標示與鬧鈴卡片上的時間加大，手機畫面不變
 - **關於APP**：設定畫面最下面的「關於APP」可查看目前版本與歷次改版歷程
+
+## V1.4
+
+- 目標版本升級為 Android 16（API 36），符合 Google Play 上架規定
 
 ## V1.3
 
@@ -58,7 +62,7 @@
 | 項目 | 設定 |
 |---|---|
 | 最低版本 | **Android 7.0**（API 24） |
-| 目標版本 | Android 15（API 35），可安裝在 Android 16 |
+| 目標版本 | Android 16（API 36） |
 | CPU 架構 | 不含原生程式碼，ARM／ARM64／x86 全部適用，也相容 16KB 記憶體分頁的新機 |
 | 簽章 | v2 + v3（與倒數計時使用同一把正式簽章） |
 | 品牌 | Samsung、Google Pixel、小米／紅米／POCO、OPPO、realme、vivo、ASUS、Sony、Motorola、Nothing、Sharp 等 Android 手機皆可安裝；華為／榮耀若是 EMUI 或 HarmonyOS 2–4 可安裝，**HarmonyOS NEXT（5.0 以後）不支援 APK** |
