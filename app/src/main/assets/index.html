@@ -246,6 +246,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <div class="card">
     <div class="rule"><i style="background:var(--y)"></i>鬧鈴前 3 分鐘：數字變黃色閃 3 次，之後維持黃色<br><i style="background:var(--r)"></i>鬧鈴時間到：數字變紅色閃 3 次，之後回到白色<br><i style="background:#fff"></i>變色、閃爍時時間照常走；三組鬧鈴都一樣</div>
   </div>
+  <section class="card hidden" id="quietCard">
+    <div class="toggle" style="margin-top:0"><span>全螢幕時暫停通知<br><small style="color:var(--dim)">其他 App 的通知不跳出、不響、不震動；來電和本 App 的鈴聲照常</small></span><button type="button" class="sw-t" id="quietBtn" aria-label="全螢幕時暫停通知"></button></div>
+    <div class="warn" id="quietHint">第一次開啟會進入系統設定，請在清單中允許「桌面時鐘」後返回</div>
+  </section>
   <div class="foot2" id="foot2"><button id="showBtn2" type="button">顯示時鐘</button></div>
   <button class="about-row" id="aboutBtn" type="button"><span>關於APP</span><small id="aboutVer"></small><i></i></button>
  </div>
@@ -592,6 +596,18 @@ function stopSound(){
 
 function patDur(id){ var d = RING_LEN - STRIKE; (PAT[id]||[]).forEach(function(x){ d += x[0]==='r' ? (ringStrikes(x[1])-1)*REPEAT + STRIKE : x[1]; }); return d; }
 
+/* ---------- 全螢幕執行時暫停通知（只有 App 有；瀏覽器做不到） ---------- */
+var QUIET = !!(NB && NB.fullscreen);
+function tellFull(on){ if(QUIET){ try{ NB.fullscreen(on); }catch(e){} } }
+function refreshQuiet(){
+  if(!QUIET) return;
+  var on = false, ok = false; try{ on = !!NB.quietOn(); ok = !!NB.quietGranted(); }catch(e){}
+  $('quietCard').classList.remove('hidden');
+  $('quietBtn').classList.toggle('on', on); $('quietHint').classList.toggle('hidden', ok);
+}
+$('quietBtn').addEventListener('click', function(){ try{ NB.setQuiet(!this.classList.contains('on')); }catch(e){} });
+refreshQuiet();
+
 /* ---------- 全螢幕（瀏覽器版用；App 由原生處理） ---------- */
 if(IS_APP) $('fsBtn').classList.add('hidden');
 function goFullscreen(){
@@ -907,7 +923,7 @@ setInterval(function(){ tick(); if(view==='setup') refreshNow(); }, 250);
 /* ---------- 畫面切換 ---------- */
 function showClock(){
   closeAbout();
-  view = 'clock'; openId = null;
+  view = 'clock'; openId = null; tellFull(true);
   $('setup').classList.add('hidden'); run.classList.remove('hidden');
   ensureAudio(); goFullscreen(); wake();
   fitDigits(); renderClock(true);
@@ -915,7 +931,7 @@ function showClock(){
   if(st && st.ringing && !ringing){ startRingingUI('鬧鈴響了', ''); }
 }
 function showSetup(){
-  view = 'setup'; setBar(false); hideLabel();
+  view = 'setup'; setBar(false); hideLabel(); tellFull(false);
   run.classList.add('hidden'); $('setup').classList.remove('hidden');
   renderAlarms();
   window.scrollTo(0, 0);
@@ -945,6 +961,7 @@ if(document.fonts && document.fonts.load){
 
 /* 回到 App、螢幕重新打開：重畫時間、跟原生鬧鐘對時 */
 window.__sync = function(){
+  refreshQuiet();
   renderClock(true);
   if(view!=='clock') return;
   var st = readNative();
@@ -981,6 +998,7 @@ document.addEventListener('keydown', function(e){
 /* ---------- 關於APP／改版歷程 ----------
    每次改版在最上面加一筆；第一筆就是目前版本，須與 app/build.gradle 的 versionName 相同 */
 var HISTORY = [
+  ['1.6','2026-12-30',['新增「全螢幕時暫停通知」：時鐘畫面顯示時，其他 App 的通知不跳出、不響、不震動，離開後自動恢復','來電和本 App 的鈴聲不受影響']],
   ['1.5','2026-12-28',['平板上選擇鬧鈴時間的滾輪數字、「時」「分」標示與鬧鈴卡片上的時間放大','平板直式的設定畫面加寬','新增「關於APP」，可查看目前版本與歷次改版歷程']],
   ['1.4','2026-12-11',['目標版本升級為 Android 16，符合 Google Play 上架規定']],
   ['1.3','2026-11-28',['LOGO 的「桌面時鐘」四個字放到白色帶子正中間','LOGO 的黃色圈改成往外擴散的漸層光暈']],

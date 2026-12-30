@@ -25,15 +25,15 @@ jobs:
           echo "sdk.dir=$ANDROID_HOME" > local.properties
           chmod +x gradlew
           ./gradlew bundleRelease assembleRelease --no-daemon --stacktrace
-          cp app/build/outputs/bundle/release/app-release.aab DeskClock-V1.5-build.aab
-          cp app/build/outputs/apk/release/app-release.apk DeskClock-V1.5-build.apk
+          cp app/build/outputs/bundle/release/app-release.aab DeskClock-V1.6-build.aab
+          cp app/build/outputs/apk/release/app-release.apk DeskClock-V1.6-build.apk
 
       - name: Publish to pre-release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete aab-build-1.5 --yes --cleanup-tag || true
-          gh release create aab-build-1.5 DeskClock-V1.5-build.aab DeskClock-V1.5-build.apk \
+          gh release delete aab-build-1.6 --yes --cleanup-tag || true
+          gh release create aab-build-1.6 DeskClock-V1.6-build.aab DeskClock-V1.6-build.apk \
             --target "$GITHUB_SHA" --prerelease \
-            --title "AAB build V1.5 (未以上傳金鑰簽署)" \
+            --title "AAB build V1.6 (未以上傳金鑰簽署)" \
             --notes "CI 產出的 AAB 與 APK，僅供重新簽署後使用，請勿直接使用。"
