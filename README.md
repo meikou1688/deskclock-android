@@ -1,8 +1,8 @@
-# 桌面時鐘（Android）V1.6
+# 桌面時鐘（Android）V1.7
 
 ## 📥 下載 APK
 
-**[⬇ 下載 DeskClock-V1.6.apk](https://github.com/meikou1688/deskclock-android/raw/main/apk/DeskClock-V1.6.apk)**　（桌面時鐘 V1.6）
+**[⬇ 下載 DeskClock-V1.7.apk](https://github.com/meikou1688/deskclock-android/raw/main/apk/DeskClock-V1.7.apk)**　（桌面時鐘 V1.7）
 
 1. 用手機點上面的連結下載
 2. 打開檔案安裝；第一次會要求「允許安裝不明來源的應用程式」，請允許瀏覽器或檔案管理員安裝
@@ -10,8 +10,12 @@
 
 - 需要 Android 7.0 以上；華為 HarmonyOS NEXT 不支援 APK
 - 簽章 SHA-256：`80dc85326c9f51d6a53c5015449aeecb9eae13a52893395ef0de10dc204f50b1`
-- APK SHA-256：`10605e774a4f6f1ce3dc1639793f5d152edbe8280a0fd068cbe08dd590f9e0ef`
+- APK SHA-256：`733ab6920e2d697236359c0e5c28f2e6b62eb58244418f561a00787ab66eb0fa`
 
+
+## V1.7
+
+- **隱私權政策**：「關於APP」加上隱私權政策的重點說明，按「完整的隱私權政策」會用瀏覽器打開 https://meikoulive.com/privacy/clock 。本 App 仍然沒有網路權限
 
 ## V1.6
 
