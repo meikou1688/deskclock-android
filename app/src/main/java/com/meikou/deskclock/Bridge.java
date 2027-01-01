@@ -1,5 +1,7 @@
 package com.meikou.deskclock;
 
+import android.content.Intent;
+import android.net.Uri;
 import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.webkit.JavascriptInterface;
@@ -52,4 +54,12 @@ public class Bridge {
     @JavascriptInterface public boolean quietGranted() { return QuietMode.isGranted(act); }
     /** 開關已打開，而且系統也允許勿擾存取 */
     @JavascriptInterface public boolean quietOn() { return QuietMode.isWanted(act) && QuietMode.isGranted(act); }
+
+    /* ---------- 隱私權政策 ---------- */
+    /** 用瀏覽器打開隱私權政策。網址固定寫在這裡，網頁不能指定別的網址；本 App 自己仍然沒有網路權限 */
+    @JavascriptInterface public void openPrivacy() {
+        act.runOnUiThread(() -> {
+            try { act.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://meikoulive.com/privacy/clock"))); } catch (Throwable ignored) {}
+        });
+    }
 }
