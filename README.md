@@ -1,6 +1,6 @@
 # 桌面時鐘（Android）V1.6
 
-## 📥 下載 APK（測試版）
+## 📥 下載 APK
 
 **[⬇ 下載 DeskClock-V1.6.apk](https://github.com/meikou1688/deskclock-android/raw/main/apk/DeskClock-V1.6.apk)**　（桌面時鐘 V1.6）
 
